@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Converts Better — Project 3: Common Objections &amp; Answers Playbook</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-hover: #192540;
+      --panel: #0f172a;
+      --border: #26334d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 44px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-brand {
+      background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    h1 { margin: 0; font-size: 19px; font-weight: 700; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-pill {
+      background: var(--panel); border: 1px solid var(--border); color: #60a5fa;
+      text-decoration: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    }
+    .nav-pill:hover { border-color: var(--blue); background: var(--blue-bg); }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 220px; background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 9px 13px; font-size: 14px;
+    }
+    .search-input:focus { outline: none; border-color: var(--blue); }
+    .filters-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flt-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .flt-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-add {
+      background: var(--green-bg); border: 1px solid rgba(34,197,94,0.5); color: #4ade80;
+      border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-add:hover { background: rgba(34,197,94,0.22); }
+
+    .cards { display: flex; flex-direction: column; gap: 12px; }
+    .obj-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .obj-card.flagged-orange {
+      background: rgba(249, 115, 22, 0.13);
+      border: 2px solid #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    }
+    .orange-pill {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      background: #f97316; color: #fff; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .orange-note-box {
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid #fb923c;
+      border-left: 4px solid #f97316;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffedd5;
+    }
+    .obj-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .stage-pill {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: var(--blue-bg); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4);
+    }
+    .custom-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+      background: var(--amber-bg); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4);
+    }
+    .obj-q { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 0; }
+    .obj-why { font-size: 12.5px; color: var(--muted); }
+    .answer-box {
+      background: var(--green-bg); border-left: 4px solid var(--green);
+      border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #f1f5f9;
+    }
+    .answer-label {
+      font-size: 11px; font-weight: 800; color: #4ade80; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .copy-btn {
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(74,222,128,0.45); color: #4ade80;
+      border-radius: 5px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(74,222,128,0.18); }
+    .rule-box {
+      background: var(--red-bg); border: 1px solid rgba(239,68,68,0.4);
+      border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #fca5a5;
+    }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal input, .modal textarea, .modal select {
+      width: 100%; background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="head-row">
+        <div class="brand">
+          <span class="pill-brand">Project 3 · Playbook</span>
+          <h1>Common Client Objections &amp; Exact Answers</h1>
+        </div>
+        <div class="top-actions">
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/" target="_blank">↗ Project 1: Dashboard</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/" target="_blank">↗ Project 2: Training</a>
+          <button class="btn-add" onclick="openModal()">+ Log New Objection</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="search" class="search-input" type="text" placeholder="Search keyword live on a call (e.g. phone, tax, EIN, plain draft, 72 hours, discount, design, email, GoDaddy, Yelp, AI, refund)..." oninput="render()" />
+      </div>
+
+      <div class="filters-row">
+        <div id="filters" class="filters"></div>
+        <span id="count-label" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+      </div>
+    </div>
+
+    <div id="cards" class="cards"></div>
+  </div>
+
+  <!-- Add New Objection Modal -->
+  <div id="modal-bg" class="modal-bg">
+    <div class="modal">
+      <strong style="font-size:15px;">Log New Client Objection &amp; Exact Answer</strong>
+      <select id="m-cat">
+        <option value="Call #1">Call #1 (Setup &amp; Access)</option>
+        <option value="Call #2">Call #2 (Website &amp; Edits)</option>
+        <option value="Go-Live">Go-Live (Domain &amp; Email)</option>
+        <option value="30-Day Care">30-Day Care (Reviews, AI &amp; Retention)</option>
+      </select>
+      <input id="m-q" type="text" placeholder="What the client says / asks..." />
+      <input id="m-w" type="text" placeholder="Why they worry about this (optional)..." />
+      <textarea id="m-a" rows="4" placeholder="Exact plain-English script our rep should say..."></textarea>
+      <input id="m-r" type="text" placeholder="Hard rule / what NEVER to promise..." />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button class="flt-btn" onclick="closeModal()">Cancel</button>
+        <button class="flt-btn active" onclick="saveNew()">Save Objection</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_OBJECTIONS = [
+      {
+        cat: "Call #1",
+        q: "\"I've had my phone number for 20 years—I don't want a new number!\"",
+        why: "Their number is printed on their trucks, signs, and business cards, and regulars already call it.",
+        a: "\"You keep your existing phone number 100%—nothing changes on your trucks, cards, or for regulars calling you. We simply put a dedicated tracking line on your website and Google profile that forwards straight to your existing phone so our instant 45-second text follow-up and missed-call text-back can fire automatically. Best of all, you own that number and all its data 100% forever, even if you ever left us.\"",
+        rule: "Never skip the tracking number—without it, instant Speed-to-Lead texts, missed-call texts, and call tracking cannot work."
+      },
+      {
+        cat: "Call #1",
+        q: "\"I saw a link to my site and it looks super plain / missing reviews!\"",
+        why: "They stumbled onto the temporary texting-compliance draft page and think it's their real website.",
+        a: "\"Don't worry at all—that page is NOT your real website! Right after signup, our system puts up a plain temporary compliance page strictly for the US phone networks to inspect and approve your business texting. Your real custom website is being built separately behind the scenes right now, and we'll walk through the real one together on Call #2.\"",
+        rule: "Warn every client proactively on Call #1 BEFORE they stumble across the temporary draft page themselves."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Sales told me my site would be live in 72 hours—why are you saying 5 to 14 days?\"",
+        why: "Sales mentioned how fast our system drafts websites without emphasizing mobile carrier texting approval.",
+        a: "\"Our team actually finishes building your website draft in just a few days—the only reason we quote 5 to 14 days to go fully live is US mobile carrier approval for your texting number. Phone networks legally check your IRS tax letter before turning on business texts, and we won't launch your site without your instant lead texting working. Also remember: your monthly billing clock is completely paused and doesn't start until the day your site goes live!\"",
+        rule: "Carrier approval averages 2–3 days internally—always quote 5–14 days so we beat expectations."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Why do you need a photo of my IRS EIN tax letter? Can't I just read you the 9 numbers?\"",
+        why: "They don't have the paper handy or wonder why typed digits aren't enough.",
+        a: "\"US mobile carriers reject texting registrations over tiny punctuation differences—like 'LLC' vs 'L.L.C.' or 'Inc.' vs 'Incorporated.' Checking a photo or PDF of your official IRS letter lets us match their government database character-for-character so you get approved on the first try instead of getting stuck in a 2-week rejection loop. You can just snap a photo of the page on your phone and text it straight to this thread!\"",
+        rule: "Never accept verbal or typed EIN digits alone—must be a photo or PDF of an official IRS tax document."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Why do you need 'Owner' access to my Google Business page instead of 'Manager'?\"",
+        why: "Burned in the past by shady agencies holding their Google listing hostage or asking for passwords.",
+        a: "\"First, you stay the Primary Owner—nobody can ever remove the Primary Owner, and we NEVER ask for your personal Google password. Adding welcome@convertsbetter.com as an Owner simply lets our Head of SEO fix deep hidden listing settings, clean out old agencies, and verify your Google Search Console automatically so you don't get stuck doing technical homework.\"",
+        rule: "Never ask for Google passwords. On Mac Safari, select 'Owner' BEFORE clicking Invite (never click Cancel/Remove in Safari)."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Can we put our 20% new-patient discount / coupon right on the homepage?\"",
+        why: "They run discounts in paid ads and assume putting coupons on their main website gets more leads.",
+        a: "\"We actually keep discounts OFF your main website on purpose so you attract full-price, high-value customers instead of bargain hunters—and protect your premium brand on Google. Instead, keep that private discount in your back pocket on phone calls to close anyone who is on the fence!\"",
+        rule: "Keep private 20% discounts off the public website unless leadership explicitly approves a special campaign."
+      },
+      {
+        cat: "Call #2",
+        q: "\"Can we redesign the layout, add sliders, and rewrite the headline how I like it?\"",
+        why: "Treating a proven lead-generation machine like a subjective brochure project.",
+        a: "\"Happy to adjust your brand colors or fix any factual detail! On the layout and headlines, though, I have to protect your results—every section above the fold (your #1 keyword, verified Google reviews, and quick form) is engineered to double leads and rank on Google Maps and ChatGPT. You're hiring us to bring you profitable customers, not build a pretty brochure that doesn't convert. Let's tweak that color in one quick pass and get your leads flowing!\"",
+        rule: "Allow 1 small tweak round max (colors / facts), then Call #3 is mandatory Go-Live. Minor post-launch text tweaks go to Support chat."
+      },
+      {
+        cat: "Go-Live",
+        q: "\"If we switch my GoDaddy domain to you, will it break our company emails?\"",
+        why: "A previous web designer broke their @company.com email during an old launch.",
+        a: "\"Your company email will NOT skip a beat. Before we flip the switch, our system pre-locks all your email routing settings so only your website pages point to the new fast server while your email stays 100% untouched. We also forward all your old website links automatically so you don't lose any existing Google rankings.\"",
+        rule: "Use the 1-Button Domain Connect inside clients.convertsbetter.com so company email routing stays 100% protected."
+      },
+      {
+        cat: "Go-Live",
+        q: "\"I'm terrible with computers / My nephew or old agency has our GoDaddy login!\"",
+        why: "Overwhelmed by tech screens or missing domain registrar credentials.",
+        a: "\"Please don't stress at all—90% of the business owners we help hate computer admin! We'll go calmly one click at a time. And for your GoDaddy login, we don't even need it today on Call #1—let's just send a quick text to your nephew or old agency this week so we have the login handy well before next week's launch call.\"",
+        rule: "Always ask who holds the GoDaddy login on Call #1 (Day 1), and NEVER switch low-tech clients onto 40-minute free Zoom."
+      },
+      {
+        cat: "Call #1",
+        q: "\"I tried an AI texting bot before and my customers hated talking to a robot!\"",
+        why: "Bad past experience with fake-sounding AI chatbots hallucinating answers.",
+        a: "\"We completely agree—that's why we do NOT put an AI chatbot on your leads at launch! When someone fills out your form or misses you on the phone, our system waits 45 seconds and sends one warm, human-sounding 'hey, tied up with a customer right now, how can I help?' text—even with a tiny natural typo and correction 30 seconds later—so the lead genuinely feels texted by you personally, buying you hours to reply yourself.\"",
+        rule: "Never pitch conversational AI booking for launch (that's only an optional custom add-on 4–6 months out)."
+      },
+      {
+        cat: "30-Day Care",
+        flaggedOrange: true,
+        orangeNote: "⚠️ Note: This may be incorrect — we CAN remove some reviews (review & update this answer before using).",
+        q: "\"Can you delete our bad Yelp 1-star reviews—or filter out unhappy people first?\"",
+        why: "Old 1-star Yelp rants are hurting their rating (and showing up on ChatGPT when Google reviews are under 10).",
+        a: "\"Nobody can legally delete real Yelp reviews, and we strictly avoid 'review-gating' filters (blocking 1–3 stars) because competitors screenshot those and get your Google listing suspended! Instead, if Yelp is dragging down ChatGPT, we run an ultra-slow, natural review drip to bury old outliers safely, followed by steady weekly Google reviews from your happy customers.\"",
+        rule: "Never promise to delete Yelp reviews and NEVER use 1–3 star review-gating funnels."
+      },
+      {
+        cat: "30-Day Care",
+        q: "\"Nothing has happened yet / I'm thinking about asking for a refund!\"",
+        why: "Feeling anxious while waiting on mobile carrier approval or before seeing their finished site.",
+        a: "\"I completely hear you, and let me show you everything our team has already built behind the scenes right now! Remember, your monthly billing clock hasn't even started yet—it stays at $0/month until the day your site goes live—and your 30-day guarantee protects you completely. Let's jump on a quick 10-minute screen share so you can see your new website first before deciding anything.\"",
+        rule: "Escalate ANY refund mention to Jimmy immediately the same day—never argue with the client and never promise or process refunds yourself."
+      }
+    ];
+
+    const STORE_KEY = "cb_objections_v2";
+    let custom = [];
+    try { custom = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) {}
+    let activeCat = "All";
+
+    function allItems() { return [...custom, ...BASE_OBJECTIONS]; }
+
+    function setCat(c) { activeCat = c; render(); }
+    function openModal() { document.getElementById("modal-bg").classList.add("open"); }
+    function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
+
+    function saveNew() {
+      const cat = document.getElementById("m-cat").value;
+      const q = document.getElementById("m-q").value.trim();
+      const w = document.getElementById("m-w").value.trim() || "Logged from live client call";
+      const a = document.getElementById("m-a").value.trim();
+      const r = document.getElementById("m-r").value.trim() || "Escalate to Jimmy if client still pushes back.";
+      if (!q || !a) return;
+      custom.unshift({
+        cat,
+        isCustom: true,
+        q: `"${q.replace(/^"|"$/g, "")}"`,
+        why: w,
+        a: `"${a.replace(/^"|"$/g, "")}"`,
+        rule: r
+      });
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(custom)); } catch (e) {}
+      document.getElementById("m-q").value = "";
+      document.getElementById("m-w").value = "";
+      document.getElementById("m-a").value = "";
+      document.getElementById("m-r").value = "";
+      closeModal();
+      render();
+    }
+
+    function copyText(idx, btn) {
+      const item = getFiltered()[idx];
+      if (!item) return;
+      navigator.clipboard.writeText(item.a.replace(/^"|"$/g, ""));
+      const old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }
+
+    function getFiltered() {
+      const q = (document.getElementById("search").value || "").toLowerCase().trim();
+      return allItems().filter(it => {
+        if (activeCat !== "All" && it.cat !== activeCat) return false;
+        if (!q) return true;
+        return (it.q + " " + it.why + " " + it.a + " " + it.rule + " " + it.cat).toLowerCase().includes(q);
+      });
+    }
+
+    function render() {
+      const cats = ["All", "Call #1", "Call #2", "Go-Live", "30-Day Care"];
+      document.getElementById("filters").innerHTML = cats.map(c => `
+        <button class="flt-btn ${activeCat === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>
+      `).join("");
+
+      const list = getFiltered();
+      document.getElementById("count-label").textContent = `${list.length} of ${allItems().length} Objections Shown`;
+
+      document.getElementById("cards").innerHTML = list.length === 0
+        ? `<div class="obj-card" style="color:var(--muted);">No matching objection found — click <strong>+ Log New Objection</strong> above to add it!</div>`
+        : list.map((it, idx) => `
+          <div class="obj-card ${it.flaggedOrange ? "flagged-orange" : ""}">
+            <div class="obj-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="stage-pill">${it.cat}</span>
+                ${it.isCustom ? `<span class="custom-pill">Added by Team</span>` : ""}
+                ${it.flaggedOrange ? `<span class="orange-pill">⚠️ This May Be Incorrect</span>` : ""}
+              </div>
+              <span style="font-size:11.5px;color:var(--muted);font-family:monospace;">#${idx + 1}</span>
+            </div>
+            ${it.orangeNote ? `<div class="orange-note-box">${it.orangeNote}</div>` : ""}
+            <p class="obj-q">${it.q}</p>
+            <div class="obj-why"><strong>Why they ask:</strong> ${it.why}</div>
+            <div class="answer-box">
+              <div class="answer-label">
+                <span>What to Say Word-for-Word</span>
+                <button class="copy-btn" onclick="copyText(${idx}, this)">Copy Script</button>
+              </div>
+              <div>${it.a}</div>
+            </div>
+            <div class="rule-box"><strong>Hard Rule:</strong> ${it.rule}</div>
+          </div>
+        `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
