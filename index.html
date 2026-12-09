@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Converts Better — Project 3: Common Objections &amp; Answers Playbook</title>
+  <title>Converts Better — Common Objections &amp; Exact Answers (Scripts)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -79,25 +79,6 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
-    .obj-card.flagged-orange {
-      background: rgba(249, 115, 22, 0.13);
-      border: 2px solid #f97316;
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
-    }
-    .orange-pill {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
-      background: #f97316; color: #fff; text-transform: uppercase; letter-spacing: 0.03em;
-    }
-    .orange-note-box {
-      background: rgba(249, 115, 22, 0.22);
-      border: 1px solid #fb923c;
-      border-left: 4px solid #f97316;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffedd5;
-    }
     .obj-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .stage-pill {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
@@ -147,18 +128,19 @@
     <div class="topbar">
       <div class="head-row">
         <div class="brand">
-          <span class="pill-brand">Project 3 · Playbook</span>
+          <span class="pill-brand">Scripts · Playbook</span>
           <h1>Common Client Objections &amp; Exact Answers</h1>
         </div>
         <div class="top-actions">
-          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/" target="_blank">↗ Project 1: Dashboard</a>
-          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/" target="_blank">↗ Project 2: Training</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-knowledge-base-5c8a2e/?v=7" target="_blank">↗ Knowledge Base</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-journey-map-9f3a7c/?v=6" target="_blank">↗ Onboarding Process</a>
+          <a class="nav-pill" href="https://jimmyconvertsbetter.github.io/cb-onboarder-training-4d8e2b/?v=12" target="_blank">↗ Academy</a>
           <button class="btn-add" onclick="openModal()">+ Log New Objection</button>
         </div>
       </div>
 
       <div class="search-row">
-        <input id="search" class="search-input" type="text" placeholder="Search keyword live on a call (e.g. phone, tax, EIN, plain draft, 72 hours, discount, design, email, GoDaddy, Yelp, AI, refund)..." oninput="render()" />
+        <input id="search" class="search-input" type="text" placeholder="Search keyword live on a call (e.g. phone, port, review removal, 1-star, too busy, 80%, prices, Tekmetric, GoHighLevel, Acuity, Shopify, YouTube, BBB, contract, refund)..." oninput="render()" />
       </div>
 
       <div class="filters-row">
@@ -195,10 +177,10 @@
     const BASE_OBJECTIONS = [
       {
         cat: "Call #1",
-        q: "\"I've had my phone number for 20 years—I don't want a new number!\"",
-        why: "Their number is printed on their trucks, signs, and business cards, and regulars already call it.",
-        a: "\"You keep your existing phone number 100%—nothing changes on your trucks, cards, or for regulars calling you. We simply put a dedicated tracking line on your website and Google profile that forwards straight to your existing phone so our instant 45-second text follow-up and missed-call text-back can fire automatically. Best of all, you own that number and all its data 100% forever, even if you ever left us.\"",
-        rule: "Never skip the tracking number—without it, instant Speed-to-Lead texts, missed-call texts, and call tracking cannot work."
+        q: "\"I've had my phone number for 20 years—can't you keep or port it instead of adding a new number?\"",
+        why: "Their number is printed on trucks, signs, and business cards, and regulars already call it.",
+        a: "\"You keep your existing phone number 100%—nothing changes on your trucks, cards, or for regulars, because existing customers already have your number saved and aren't Googling you on Maps to find it! Only brand-new local searchers see the tracking line, and it forwards straight to your existing phone so our instant 45-second text follow-up and missed-call text-back fire automatically. Technically porting an old number is possible, but we strongly advise against it because we never want to risk disrupting a working main line or take away your direct carrier control. Plus, you own your new tracking number and all its data 100% forever.\"",
+        rule: "Never skip the tracking number, and advise against porting their main legacy line so their existing shop phone is never disrupted."
       },
       {
         cat: "Call #1",
@@ -218,42 +200,42 @@
         cat: "Call #1",
         q: "\"Why do you need a photo of my IRS EIN tax letter? Can't I just read you the 9 numbers?\"",
         why: "They don't have the paper handy or wonder why typed digits aren't enough.",
-        a: "\"US mobile carriers reject texting registrations over tiny punctuation differences—like 'LLC' vs 'L.L.C.' or 'Inc.' vs 'Incorporated.' Checking a photo or PDF of your official IRS letter lets us match their government database character-for-character so you get approved on the first try instead of getting stuck in a 2-week rejection loop. You can just snap a photo of the page on your phone and text it straight to this thread!\"",
+        a: "\"US mobile carriers reject texting registrations over tiny punctuation differences—like 'LLC' vs 'L.L.C.' or 'Inc.' vs 'Incorporated.' Checking a photo or PDF of your official IRS letter lets us match their government database character-for-character so you get approved on the first try instead of getting stuck in a 2-week rejection loop. You can just snap a photo of the page on your phone and text or email it straight to welcome@convertsbetter.com!\"",
         rule: "Never accept verbal or typed EIN digits alone—must be a photo or PDF of an official IRS tax document."
       },
       {
         cat: "Call #1",
-        q: "\"Why do you need 'Owner' access to my Google Business page instead of 'Manager'?\"",
+        q: "\"Why do you need 'Owner' access to my Google Business page—can you kick me out?\"",
         why: "Burned in the past by shady agencies holding their Google listing hostage or asking for passwords.",
-        a: "\"First, you stay the Primary Owner—nobody can ever remove the Primary Owner, and we NEVER ask for your personal Google password. Adding welcome@convertsbetter.com as an Owner simply lets our Head of SEO fix deep hidden listing settings, clean out old agencies, and verify your Google Search Console automatically so you don't get stuck doing technical homework.\"",
-        rule: "Never ask for Google passwords. On Mac Safari, select 'Owner' BEFORE clicking Invite (never click Cancel/Remove in Safari)."
+        a: "\"First, you stay the Primary Owner, we NEVER ask for your Google password, and even in a worst-case scenario a real business owner can always verify their ID with Google to reclaim ownership. Asking for Owner access simply unlocks about 5% of rare deep technical fixes and cleans out old agency connections automatically. That said, go with whatever you feel comfortable with—starting with Manager access is totally fine if you prefer, and you can always upgrade us to Owner later if one of those rare fixes ever comes up.\"",
+        rule: "Always ask for 'Owner' first, never ask for Google passwords, and accept 'Manager' as a fallback only if the client strongly pushes back on security."
       },
       {
         cat: "Call #1",
         q: "\"Can we put our 20% new-patient discount / coupon right on the homepage?\"",
         why: "They run discounts in paid ads and assume putting coupons on their main website gets more leads.",
-        a: "\"We actually keep discounts OFF your main website on purpose so you attract full-price, high-value customers instead of bargain hunters—and protect your premium brand on Google. Instead, keep that private discount in your back pocket on phone calls to close anyone who is on the fence!\"",
-        rule: "Keep private 20% discounts off the public website unless leadership explicitly approves a special campaign."
+        a: "\"We actually keep big ad discounts OFF your main website on purpose so you attract full-price, high-value customers instead of bargain hunters—and protect your premium brand on Google. Instead, keep that big private discount in your back pocket on phone calls to close anyone on the fence (or at most list a small permanent first-time special like $20 off)!\"",
+        rule: "Keep large private 20% ad discounts and seasonal coupons off the public website; only small permanent first-time offers are safe."
       },
       {
         cat: "Call #2",
         q: "\"Can we redesign the layout, add sliders, and rewrite the headline how I like it?\"",
         why: "Treating a proven lead-generation machine like a subjective brochure project.",
-        a: "\"Happy to adjust your brand colors or fix any factual detail! On the layout and headlines, though, I have to protect your results—every section above the fold (your #1 keyword, verified Google reviews, and quick form) is engineered to double leads and rank on Google Maps and ChatGPT. You're hiring us to bring you profitable customers, not build a pretty brochure that doesn't convert. Let's tweak that color in one quick pass and get your leads flowing!\"",
-        rule: "Allow 1 small tweak round max (colors / facts), then Call #3 is mandatory Go-Live. Minor post-launch text tweaks go to Support chat."
+        a: "\"Happy to adjust your brand colors or fix any factual detail! On the layout and headlines above the fold, though, I have to protect your results—every section at the top (your #1 keyword, clickable real Google reviews, and quick form) is engineered to double leads and rank on Google Maps and ChatGPT. You're hiring us to bring you profitable customers, not build a pretty brochure that doesn't convert. Let's tweak that color in one quick pass and get your leads flowing!\"",
+        rule: "Allow 1 small tweak round max (colors / facts), then Call #3 is mandatory Go-Live. Minor post-launch text tweaks go to Client Portal Chat."
       },
       {
         cat: "Go-Live",
         q: "\"If we switch my GoDaddy domain to you, will it break our company emails?\"",
         why: "A previous web designer broke their @company.com email during an old launch.",
-        a: "\"Your company email will NOT skip a beat. Before we flip the switch, our system pre-locks all your email routing settings so only your website pages point to the new fast server while your email stays 100% untouched. We also forward all your old website links automatically so you don't lose any existing Google rankings.\"",
-        rule: "Use the 1-Button Domain Connect inside clients.convertsbetter.com so company email routing stays 100% protected."
+        a: "\"Your company email will NOT skip a beat. Before we flip the switch, our system pre-locks all your email routing settings so only your website pages point to the new fast server while your email stays 100% untouched. And if your email runs on custom third-party hosting like HostGator cPanel, we don't cancel your old host until our technical co-founder Fatih personally verifies your email setup first.\"",
+        rule: "Use 1-Button Domain Connect in clients.convertsbetter.com, and escalate to Fatih before Go-Live whenever Cockpit flags custom cPanel/HostGator email."
       },
       {
         cat: "Go-Live",
         q: "\"I'm terrible with computers / My nephew or old agency has our GoDaddy login!\"",
         why: "Overwhelmed by tech screens or missing domain registrar credentials.",
-        a: "\"Please don't stress at all—90% of the business owners we help hate computer admin! We'll go calmly one click at a time. And for your GoDaddy login, we don't even need it today on Call #1—let's just send a quick text to your nephew or old agency this week so we have the login handy well before next week's launch call.\"",
+        a: "\"Please don't stress at all—90% of the business owners we help hate computer admin! We'll go calmly one click at a time—or I can just talk you through it verbally without screen-sharing. And for your GoDaddy login, we don't even need it today on Call #1—let's just send a quick text to your nephew or old agency this week so we have the login handy well before next week's launch call.\"",
         rule: "Always ask who holds the GoDaddy login on Call #1 (Day 1), and NEVER switch low-tech clients onto 40-minute free Zoom."
       },
       {
@@ -261,16 +243,14 @@
         q: "\"I tried an AI texting bot before and my customers hated talking to a robot!\"",
         why: "Bad past experience with fake-sounding AI chatbots hallucinating answers.",
         a: "\"We completely agree—that's why we do NOT put an AI chatbot on your leads at launch! When someone fills out your form or misses you on the phone, our system waits 45 seconds and sends one warm, human-sounding 'hey, tied up with a customer right now, how can I help?' text—even with a tiny natural typo and correction 30 seconds later—so the lead genuinely feels texted by you personally, buying you hours to reply yourself.\"",
-        rule: "Never pitch conversational AI booking for launch (that's only an optional custom add-on 4–6 months out)."
+        rule: "Never pitch conversational AI booking for launch (we only offer custom AI 3–4+ months out once real message data exists)."
       },
       {
         cat: "30-Day Care",
-        flaggedOrange: true,
-        orangeNote: "⚠️ Note: This may be incorrect — we CAN remove some reviews (review & update this answer before using).",
-        q: "\"Can you delete our bad Yelp 1-star reviews—or filter out unhappy people first?\"",
-        why: "Old 1-star Yelp rants are hurting their rating (and showing up on ChatGPT when Google reviews are under 10).",
-        a: "\"Nobody can legally delete real Yelp reviews, and we strictly avoid 'review-gating' filters (blocking 1–3 stars) because competitors screenshot those and get your Google listing suspended! Instead, if Yelp is dragging down ChatGPT, we run an ultra-slow, natural review drip to bury old outliers safely, followed by steady weekly Google reviews from your happy customers.\"",
-        rule: "Never promise to delete Yelp reviews and NEVER use 1–3 star review-gating funnels."
+        q: "\"Can you remove fake or unfair 1-star Google reviews (like competitors, extortion, or people we never serviced)?\"",
+        why: "Fake competitor attacks, extortion threats, prior-owner disputes, or off-topic rants are dragging down their Google rating.",
+        a: "\"Yes! While nobody can touch a legitimate bad-service review from a real customer, we have direct relationships with Google to take down 1-star Google reviews that break Google's rules—fake competitor attacks, extortion, people you never serviced, prior-owner disputes, off-topic rants, or private-info leaks. For active Converts Better clients, we handle rule-breaking Google review removal 100% free at no extra charge—and pair it with steady weekly reviews from your real happy customers!\"",
+        rule: "Never promise to delete legitimate bad-service reviews or Yelp reviews, and NEVER use 1–3 star review-gating funnels."
       },
       {
         cat: "30-Day Care",
@@ -278,10 +258,108 @@
         why: "Feeling anxious while waiting on mobile carrier approval or before seeing their finished site.",
         a: "\"I completely hear you, and let me show you everything our team has already built behind the scenes right now! Remember, your monthly billing clock hasn't even started yet—it stays at $0/month until the day your site goes live—and your 30-day guarantee protects you completely. Let's jump on a quick 10-minute screen share so you can see your new website first before deciding anything.\"",
         rule: "Escalate ANY refund mention to Jimmy immediately the same day—never argue with the client and never promise or process refunds yourself."
+      },
+      {
+        cat: "Call #1",
+        q: "\"What if you make us TOO busy? We're already booked out weeks ahead—can you slow leads down?\"",
+        why: "High-revenue shops don't want to get booked 3 weeks out and turn regulars away.",
+        a: "\"First, unlike Google Ads, you aren't burning money per click on extra leads—you get to cherry-pick your highest-profit jobs. Second, give us a heads-up when your schedule hits about 80% capacity (don't wait until you're 100% slammed). At 80%, we pause building new expansion pages and switch your account into Maintenance Mode—continuing monthly refreshes so you hold your #1 spots on your best services without overwhelming your team.\"",
+        rule: "Tell capacity-sensitive owners to flag us at 80% capacity so we switch smoothly to Maintenance Mode before they overflow."
+      },
+      {
+        cat: "Call #1",
+        q: "\"My written contract doesn't match the price the sales rep promised me (or I got charged early)!\"",
+        why: "Conflicting numbers on an unsigned contract or confusion over setup vs. first-month totals.",
+        a: "\"Thank you for flagging that right away—please do NOT sign an agreement with the wrong numbers! Whatever you and our sales rep agreed on your recorded call is 100% what we honor. Let's finish getting your business details set up smoothly today, and right after our call I'll have a clean, corrected contract sent over matching your exact agreed terms.\"",
+        rule: "Never argue or blame Sales—tell them not to sign the wrong contract and flag Jimmy/Leadership immediately post-call to send the corrected agreement."
+      },
+      {
+        cat: "30-Day Care",
+        q: "\"I hate being on camera—do I really have to film those two 60-second videos or start a YouTube channel?\"",
+        why: "Camera-shy owners think they need charisma, lighting, editing, or an active YouTube channel.",
+        a: "\"Zero charisma, lighting, or YouTube channel needed! Google's AI answer box pulls roughly 40% of its weight from YouTube, and Google's bots don't care how you look on camera—they only read the exact spoken words, title, and description. We write two exact 60-second word-for-word scripts for you, and you can literally read them off a scrolling phone teleprompter app like a robot in your basement in two minutes!\"",
+        rule: "Send the 2 word-for-word scripts during Step 3 (Website Build) and keep chasing gently through Step 6 until filmed."
+      },
+      {
+        cat: "30-Day Care",
+        q: "\"I only have 15 Google reviews and my biggest competitor has 400—how can we ever beat them?\"",
+        why: "Intimidated by an older rival's large review total.",
+        a: "\"Google cares far more about weekly review momentum (1–2 new reviews a week) and fresh real photos than a stagnant pile of 400 old reviews from two years ago. Even better: reviews with a photo taken at your shop carry phone GPS and timestamp data proving a real visit—and if a happy customer already left without snapping a photo, you can snap a quick photo at your shop yourself and text it to them to attach to their Google review so it still carries your exact shop GPS!\"",
+        rule: "Drip past customer lists gently (1–2/week)—never blast hundreds of review requests all at once."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Why put my prices on the website—won't showing high prices ($3,000–$12,000) scare leads away?\"",
+        why: "Worried public prices will either scare off premium buyers or attract cheap bargain hunters.",
+        a: "\"Your prices won't be shoved front-and-center in visitors' faces to attract bargain hunters—we place clean structured price ranges on the site for Google's eyes and ChatGPT/AI's eyes. When Google and AI tools see complete real-world pricing (like $X–$Y or starting from $X), they trust and recommend your business above competitors even when customers don't search by price! We can also display your minimum service fee so tiny jobs filter themselves out.\"",
+        rule: "Price ranges and minimum service fees work great; keep private phone-close discounts off the public site."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Our industry doesn't require a state license—what trust credentials can we put on the site?\"",
+        why: "Trades like lawn care or certain studios don't have state license numbers.",
+        a: "\"That's completely fine! Google and AI bots only click 1 link out from your website to verify you're an established real business. Any profile or certificate with a unique ID on a third-party site you don't control—Better Business Bureau (BBB), Chamber of Commerce, local awards, or industry course certificates—carries the exact same verification weight.\"",
+        rule: "Use legal first names + hire dates for staff certs so they match 1-link-out registries, and avoid volatile headcounts like '4 Master Techs' if staff change."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Can we split our website between Commercial and Residential—and hide services we only do for existing clients?\"",
+        why: "Wants bigger commercial contracts without losing residential work, or only does certain jobs (like snow plowing) for existing VIP accounts.",
+        a: "\"Yes to both! We can structure and prioritize your Commercial services and Residential services separately so each buyer sees what fits them. For existing-client-only work, we put it on our strict 'Do Not Market' list so zero new inquiries bother you—and if there's a service you don't advertise but still want calls on so you can refer them next door, we simply leave it unlisted without blocking callers.\"",
+        rule: "Separate Hard Exclude (zero calls wanted) from Don't Advertise (referral/unlisted), and make sure no 'Do Not Market' service enters Core Services."
+      },
+      {
+        cat: "Go-Live",
+        q: "\"Last time we switched websites, broken links wiped out our #1 Google rankings—how do I know you won't break ours?\"",
+        why: "Burned years ago by a redesign that broke old URLs and tanked rankings overnight.",
+        a: "\"Before we change a single page, we run a full scan across Google, ChatGPT, Claude, and Grok to find every single URL on your current website that already holds ranking trust—even page-2 links. We preserve and carry all of those exact links into your new build so you keep 100% of your existing authority and climb from there instead of resetting.\"",
+        rule: "Capture any secondary or legacy domains the client owns during Call #1 Section 1."
+      },
+      {
+        cat: "Call #1",
+        q: "\"We already registered A2P texting inside our shop software (Tekmetric)—why do it again?\"",
+        why: "Assumes their internal repair/invoicing texting line can double as our marketing tracking line.",
+        a: "\"Your Tekmetric texting and internal shop workflows stay 100% untouched! We register one dedicated front-facing tracking line strictly for new Google and website leads so our 45-second follow-ups, missed-call text-backs, and conversion tracking run automatically—without ever touching or risking your internal shop invoicing software.\"",
+        rule: "Never alter or piggyback on a client's internal shop invoicing/ERP phone line."
+      },
+      {
+        cat: "Call #1",
+        q: "\"I already run Meta Ads with a GoHighLevel (GHL) AI bot—can your website leads go into GHL?\"",
+        why: "Doesn't want two separate lead inboxes or to break a paid-ads funnel already making money.",
+        a: "\"We never want to disrupt a channel already making you money! We can trial-forward your Converts Better calls and texts straight into your GoHighLevel number, with just one honest caveat: because we don't control their third-party AI bot, we can't guarantee how well it converts—so keep a close eye on it, and if conversion lags we can switch forwarding back to your cell + our proven human-style texts anytime.\"",
+        rule: "Give the third-party AI conversion disclaimer clearly; custom Converts Better AI booking only turns on after 3–4 months of real lead data."
+      },
+      {
+        cat: "Call #1",
+        q: "\"I use Acuity / an online booking calendar—will I lose my booking system on the new site?\"",
+        why: "Appointment businesses rely on their existing online calendar every day.",
+        a: "\"You keep your exact booking calendar and workflow—we embed your existing Acuity or online scheduler right inside your new website so clients book seamlessly, and we never need your booking password.\"",
+        rule: "Collect their public booking URL in Section 3 (zero passwords needed)."
+      },
+      {
+        cat: "Call #1",
+        q: "\"My current domain is my Shopify / online product store—how do we handle my local service website?\"",
+        why: "Selling supplies online on their main domain confuses local service buyers.",
+        a: "\"We keep online product stores completely separate from your local service website and Google Business Profile (we can simply link out to your store). Go ahead and grab a clean brand-match service domain (like yourbrandstudio.com); our tech team will check your old domain's SEO age first, and on Call #2 you can choose between faster rankings using the older domain or keeping your old domain untouched on Shopify.\"",
+        rule: "Never mix a Shopify product catalog directly onto the local service Google Business website."
+      },
+      {
+        cat: "Call #1",
+        q: "\"My last overseas agency used awkward English and fake stock photos—how are you different?\"",
+        why: "Frustrated by generic templates, unnatural phrasing, and stock images that don't look like their real crew.",
+        a: "\"Everything we build is crafted by our in-house US and Western SEO engineers and native English copywriters, and we collect your actual crew, shop, and equipment photos right inside your Client Portal so your site looks 100% authentic to local buyers.\"",
+        rule: "Keep every comparison 100% business-professional—zero racial, nationality, or political remarks on any call ever."
+      },
+      {
+        cat: "Call #1",
+        q: "\"Our shop is on the outskirts of town—will central-city competitors always outrank us?\"",
+        why: "Physical shop sits on the edge of the metro rather than downtown.",
+        a: "\"Being on the outskirts won't hold you back—today we lock in every city and suburb you want customers from across your 50-mile radius (and exclude any neighborhoods you don't want), then build dedicated local pages and authority across every one of those target areas.\"",
+        rule: "Always prune any pre-filled outlying towns the client explicitly doesn't want to drive to or service."
       }
     ];
 
-    const STORE_KEY = "cb_objections_v2";
+    const STORE_KEY = "cb_objections_v3";
     let custom = [];
     try { custom = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) {}
     let activeCat = "All";
@@ -346,16 +424,14 @@
       document.getElementById("cards").innerHTML = list.length === 0
         ? `<div class="obj-card" style="color:var(--muted);">No matching objection found — click <strong>+ Log New Objection</strong> above to add it!</div>`
         : list.map((it, idx) => `
-          <div class="obj-card ${it.flaggedOrange ? "flagged-orange" : ""}">
+          <div class="obj-card">
             <div class="obj-top">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="stage-pill">${it.cat}</span>
                 ${it.isCustom ? `<span class="custom-pill">Added by Team</span>` : ""}
-                ${it.flaggedOrange ? `<span class="orange-pill">⚠️ This May Be Incorrect</span>` : ""}
               </div>
               <span style="font-size:11.5px;color:var(--muted);font-family:monospace;">#${idx + 1}</span>
             </div>
-            ${it.orangeNote ? `<div class="orange-note-box">${it.orangeNote}</div>` : ""}
             <p class="obj-q">${it.q}</p>
             <div class="obj-why"><strong>Why they ask:</strong> ${it.why}</div>
             <div class="answer-box">
